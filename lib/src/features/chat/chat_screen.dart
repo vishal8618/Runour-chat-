@@ -17,12 +17,14 @@ class ChatScreen extends StatefulWidget {
     required this.identity,
     required this.repository,
     required this.firebaseReady,
+    required this.fcmToken,
   });
 
   final String roomCode;
   final AnonymousIdentity identity;
   final ChatRepository repository;
   final bool firebaseReady;
+  final String? fcmToken;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();

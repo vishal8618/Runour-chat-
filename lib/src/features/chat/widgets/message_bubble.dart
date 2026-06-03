@@ -71,9 +71,9 @@ class _SenderLabel extends StatelessWidget {
       padding: const EdgeInsets.only(left: 1, right: 1, bottom: 7),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'Roboto',
-          color: AppColors.text,
+          color: context.appText,
           fontSize: 13.23,
           height: 1,
           fontWeight: FontWeight.w600,
@@ -93,7 +93,7 @@ class _BubbleBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: mine ? AppColors.bubbleMine : AppColors.bubble,
+        color: mine ? context.appBubbleMine : context.appBubble,
         borderRadius: BorderRadius.circular(13),
       ),
       child: Padding(
@@ -104,7 +104,7 @@ class _BubbleBody extends StatelessWidget {
             Text(
               message.text,
               style: GoogleFonts.inter(
-                color: mine ? Colors.black : AppColors.text,
+                color: mine ? Colors.black : context.appText,
                 height: 1.38,
                 fontSize: 13.23,
                 fontWeight: FontWeight.w400,
@@ -118,7 +118,7 @@ class _BubbleBody extends StatelessWidget {
                 style: GoogleFonts.inter(
                   color: mine
                       ? Colors.black.withValues(alpha: 0.54)
-                      : AppColors.muted,
+                      : context.appMuted,
                   fontSize: 11.34,
                   height: 1,
                   fontWeight: FontWeight.w400,

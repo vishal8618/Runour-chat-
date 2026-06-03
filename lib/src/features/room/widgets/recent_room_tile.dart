@@ -48,10 +48,10 @@ class RecentRoomTile extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(
+            Icon(
               Icons.arrow_forward_ios_rounded,
               size: 15,
-              color: AppColors.muted,
+              color: context.appMuted,
             ),
           ],
         ),

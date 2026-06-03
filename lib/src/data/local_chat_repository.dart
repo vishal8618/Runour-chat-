@@ -47,6 +47,13 @@ class LocalChatRepository implements ChatRepository {
   }
 
   @override
+  Future<void> registerDeviceToken({
+    required String roomCode,
+    required AnonymousIdentity identity,
+    required String token,
+  }) async {}
+
+  @override
   Stream<int> watchMemberCount(String roomCode) async* {
     await ensureRoom(roomCode);
     yield (_prefs.getStringList(_membersKey(roomCode)) ?? const <String>[])

@@ -14,18 +14,18 @@ class IdentityCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(24, 28, 24, 22),
       decoration: BoxDecoration(
-        color: AppColors.panel,
+        color: context.appPanel,
         borderRadius: BorderRadius.circular(21),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text(
+          Text(
             'For this room, you are',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Roboto',
-              color: AppColors.muted,
+              color: context.appMuted,
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -60,7 +60,7 @@ class IdentityCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Roboto',
-              color: AppColors.text.withValues(alpha: 0.82),
+              color: context.appText.withValues(alpha: 0.82),
               fontSize: 14,
               fontWeight: FontWeight.w500,
               height: 1.35,

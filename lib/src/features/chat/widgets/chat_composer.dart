@@ -17,7 +17,7 @@ class ChatComposer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
-      color: AppColors.black,
+      color: context.appBackground,
       child: Row(
         children: [
           Expanded(
@@ -27,11 +27,15 @@ class ChatComposer extends StatelessWidget {
               maxLines: 4,
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => onSend(),
-              style: const TextStyle(fontFamily: 'Roboto', fontSize: 13.23),
+              style: TextStyle(
+                fontFamily: 'Roboto',
+                color: context.appText,
+                fontSize: 13.23,
+              ),
               decoration: InputDecoration(
                 hintText: 'Type a message',
-                hintStyle: GoogleFonts.inter(color: AppColors.muted),
-                fillColor: AppColors.panel,
+                hintStyle: GoogleFonts.inter(color: context.appMuted),
+                fillColor: context.appPanel,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 15,
                   vertical: 12,

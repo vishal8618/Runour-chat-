@@ -28,9 +28,9 @@ class AvatarChip extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: AppColors.panel,
+        color: context.appPanel,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.line),
+        border: Border.all(color: context.appLine),
       ),
       clipBehavior: Clip.antiAlias,
       child: avatarUrl.isNotEmpty

@@ -15,12 +15,14 @@ class IdentityScreen extends StatelessWidget {
     required this.identity,
     required this.repository,
     required this.firebaseReady,
+    required this.fcmToken,
   });
 
   final String roomCode;
   final AnonymousIdentity identity;
   final ChatRepository repository;
   final bool firebaseReady;
+  final String? fcmToken;
 
   @override
   Widget build(BuildContext context) {
@@ -102,6 +104,7 @@ class IdentityScreen extends StatelessWidget {
           identity: identity,
           repository: repository,
           firebaseReady: firebaseReady,
+          fcmToken: fcmToken,
         ),
       ),
     );

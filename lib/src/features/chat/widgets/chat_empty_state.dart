@@ -17,7 +17,7 @@ class ChatEmptyState extends StatelessWidget {
           message,
           textAlign: TextAlign.center,
           style: GoogleFonts.inter(
-            color: AppColors.muted,
+            color: context.appMuted,
             fontSize: 16,
             height: 1.35,
             fontWeight: FontWeight.w500,

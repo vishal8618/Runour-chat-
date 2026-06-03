@@ -19,10 +19,12 @@ class RoomEntryScreen extends StatefulWidget {
     super.key,
     required this.repository,
     required this.firebaseReady,
+    required this.fcmToken,
   });
 
   final ChatRepository repository;
   final bool firebaseReady;
+  final String? fcmToken;
 
   @override
   State<RoomEntryScreen> createState() => _RoomEntryScreenState();
@@ -111,6 +113,7 @@ class _RoomEntryScreenState extends State<RoomEntryScreen> {
             .joinRoom(roomCode: code, identity: identity)
             .timeout(const Duration(seconds: 8));
       }
+      _registerNotifications(code, identity);
 
       final rooms = await recentStore.touch(roomCode: code, identity: identity);
       if (!mounted) return;
@@ -122,12 +125,14 @@ class _RoomEntryScreenState extends State<RoomEntryScreen> {
               identity: identity,
               repository: widget.repository,
               firebaseReady: widget.firebaseReady,
+              fcmToken: widget.fcmToken,
             )
           : ChatScreen(
               roomCode: code.toUpperCase(),
               identity: identity,
               repository: widget.repository,
               firebaseReady: widget.firebaseReady,
+              fcmToken: widget.fcmToken,
             );
 
       _focusNode.unfocus();
@@ -152,6 +157,19 @@ class _RoomEntryScreenState extends State<RoomEntryScreen> {
         .catchError((_) {});
   }
 
+  void _registerNotifications(String roomCode, AnonymousIdentity identity) {
+    final token = widget.fcmToken;
+    if (token == null || token.isEmpty) return;
+    widget.repository
+        .registerDeviceToken(
+          roomCode: roomCode,
+          identity: identity,
+          token: token,
+        )
+        .timeout(const Duration(seconds: 8))
+        .catchError((_) {});
+  }
+
   Future<void> _loadRecentRooms() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
@@ -166,7 +184,7 @@ class _RoomEntryScreenState extends State<RoomEntryScreen> {
 
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.panel,
+      backgroundColor: context.appPanel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),

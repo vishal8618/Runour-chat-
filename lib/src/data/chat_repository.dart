@@ -21,6 +21,12 @@ abstract class ChatRepository {
     required AnonymousIdentity identity,
   });
 
+  Future<void> registerDeviceToken({
+    required String roomCode,
+    required AnonymousIdentity identity,
+    required String token,
+  });
+
   Future<void> sendMessage({
     required String roomCode,
     required AnonymousIdentity sender,

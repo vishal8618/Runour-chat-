@@ -34,13 +34,13 @@ class ChatHeader extends StatelessWidget {
               height: 39,
               child: IconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(
+                icon: Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: AppColors.text,
+                  color: context.appText,
                   size: 18,
                 ),
                 style: IconButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E2938),
+                  backgroundColor: context.appBackButton,
                   shape: const CircleBorder(),
                 ),
               ),
@@ -59,20 +59,7 @@ class ChatHeader extends StatelessWidget {
               },
             ),
           ),
-          Positioned(
-            top: dotTop,
-            right: -4,
-            child: const SizedBox(
-              width: 56,
-              height: 56,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ),
-          ),
+       
         ],
       ),
     );

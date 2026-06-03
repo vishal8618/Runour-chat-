@@ -18,14 +18,14 @@ class DateSeparator extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E2938),
+            color: context.appBackButton,
             borderRadius: BorderRadius.circular(99),
           ),
           child: Text(
             label,
             style: TextStyle(
               fontFamily: 'Roboto',
-              color: AppColors.text.withValues(alpha: 0.72),
+              color: context.appText.withValues(alpha: 0.72),
               fontSize: 14,
             ),
           ),

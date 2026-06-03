@@ -70,6 +70,24 @@ class FirestoreChatRepository implements ChatRepository {
   }
 
   @override
+  Future<void> registerDeviceToken({
+    required String roomCode,
+    required AnonymousIdentity identity,
+    required String token,
+  }) async {
+    if (token.isEmpty) return;
+    await _member(roomCode, identity.id).set({
+      'id': identity.id,
+      'name': identity.name,
+      'avatarUrl': identity.avatarUrl,
+      'fcmTokens': FieldValue.arrayUnion([token]),
+      'notificationsEnabled': true,
+      'lastTokenUpdatedAt': FieldValue.serverTimestamp(),
+      'lastSeenAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  }
+
+  @override
   Stream<int> watchMemberCount(String roomCode) {
     return _firestore
         .collection('rooms')
@@ -163,6 +181,17 @@ class FirestoreChatRepository implements ChatRepository {
         .collection('rooms')
         .doc(roomCode.toUpperCase())
         .collection('messages');
+  }
+
+  DocumentReference<Map<String, dynamic>> _member(
+    String roomCode,
+    String memberId,
+  ) {
+    return _firestore
+        .collection('rooms')
+        .doc(roomCode.toUpperCase())
+        .collection('members')
+        .doc(memberId);
   }
 }
 

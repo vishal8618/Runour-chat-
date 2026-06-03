@@ -72,7 +72,9 @@ class _CodeSlots extends StatelessWidget {
       width: _CodeInputMetrics.width,
       height: _CodeInputMetrics.height,
       decoration: BoxDecoration(
-        color: const Color(0xFF29292C),
+        color: context.isRumourLight
+            ? const Color(0xFFE5E7EC)
+            : const Color(0xFF29292C),
         borderRadius: BorderRadius.circular(15),
       ),
       child: ValueListenableBuilder<TextEditingValue>(
@@ -127,7 +129,7 @@ class _CodeSlot extends StatelessWidget {
                   character!,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
-                    color: AppColors.text,
+                    color: context.appText,
                     fontSize: 24,
                     height: 1,
                     fontWeight: FontWeight.w700,
