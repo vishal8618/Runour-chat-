@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "253789198375",
+    "project_id": "rumour-chat-e57e6",
+    "storage_bucket": "rumour-chat-e57e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:253789198375:android:21211e2fb317c5b9109602",
+        "android_client_info": {
+          "package_name": "app.voiceclub.rumour"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBym_VQfMIl5fzp6kYnaSdJfAjNLw6tZ60"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:253789198375:android:ef607091e947c82b109602",
+        "android_client_info": {
+          "package_name": "com.example.rumour_chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBym_VQfMIl5fzp6kYnaSdJfAjNLw6tZ60"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
